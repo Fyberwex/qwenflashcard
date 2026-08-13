@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaFlash - Language Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="background-animation"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="logo">🎴 LinguaFlash</div>
+        <div class="nav-links">
+            <button data-view="decks" class="nav-btn active">Decks</button>
+            <button data-view="study" class="nav-btn">Study</button>
+            <button data-view="profile" class="nav-btn">Profile</button>
+            <button data-view="stats" class="nav-btn">Stats</button>
+        </div>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="icon-btn" title="Change Theme">🎨</button>
+            <button id="import-export" class="icon-btn" title="Import/Export">📁</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Decks View -->
+        <section id="decks-view" class="view active">
+            <div class="view-header">
+                <h1>Your Decks</h1>
+                <button id="add-deck-btn" class="btn primary">+ New Deck</button>
+            </div>
+            <div id="decks-grid" class="cards-grid"></div>
+        </section>
+
+        <!-- Study View -->
+        <section id="study-view" class="view">
+            <div class="view-header">
+                <h1>Study Session</h1>
+                <select id="deck-selector"></select>
+            </div>
+            <div id="study-container">
+                <div id="session-info" class="glass panel">
+                    <span>Card: <span id="card-counter">0/10</span></span>
+                    <span>Due Today: <span id="due-count">0</span></span>
+                </div>
+                <div id="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front glass">
+                                <h2 id="card-front"></h2>
+                                <p class="hint">Click to flip</p>
+                            </div>
+                            <div class="flashcard-back glass">
+                                <h2 id="card-back"></h2>
+                                <p id="card-example"></p>
+                                <p id="card-notes" class="notes"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="grading-buttons" class="hidden">
+                    <button class="btn again" data-grade="again">Again</button>
+                    <button class="btn good" data-grade="good">Good</button>
+                    <button class="btn easy" data-grade="easy">Easy</button>
+                </div>
+                <button id="start-session-btn" class="btn primary large">Start Session</button>
+            </div>
+            <div id="session-complete" class="hidden glass panel">
+                <h2>Session Complete! 🎉</h2>
+                <div class="session-stats">
+                    <div class="stat-box">
+                        <span class="stat-value" id="session-reviewed">0</span>
+                        <span class="stat-label">Reviewed</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="session-accuracy">0%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="session-time">0:00</span>
+                        <span class="stat-label">Time</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="session-streak">0</span>
+                        <span class="stat-label">Streak</span>
+                    </div>
+                </div>
+                <canvas id="confetti-canvas"></canvas>
+                <button id="new-session-btn" class="btn primary">New Session</button>
+            </div>
+        </section>
+
+        <!-- Profile View -->
+        <section id="profile-view" class="view">
+            <div class="profile-card glass">
+                <div class="avatar-section">
+                    <div class="avatar" id="user-avatar">👤</div>
+                    <input type="text" id="username-input" class="username-input" value="Learner" placeholder="Username">
+                </div>
+                <div class="level-section">
+                    <div class="level-badge">Level <span id="user-level">1</span></div>
+                    <div class="xp-bar">
+                        <div class="xp-fill" id="xp-fill"></div>
+                    </div>
+                    <span class="xp-text"><span id="user-xp">0</span> / <span id="xp-needed">100</span> XP</span>
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <span class="stat-icon">🎯</span>
+                        <span class="stat-value" id="mastered-count">0</span>
+                        <span class="stat-label">Mastered</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-value" id="streak-count">0</span>
+                        <span class="stat-label">Day Streak</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="stat-icon">📚</span>
+                        <span class="stat-value" id="total-reviews">0</span>
+                        <span class="stat-label">Reviews</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats View -->
+        <section id="stats-view" class="view">
+            <div class="view-header">
+                <h1>Statistics</h1>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card glass">
+                    <h3>Today's Progress</h3>
+                    <div class="big-stat">
+                        <span id="today-reviewed">0</span>
+                        <span>cards reviewed</span>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Due Soon</h3>
+                    <div class="big-stat">
+                        <span id="due-soon">0</span>
+                        <span>cards due</span>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Total Cards</h3>
+                    <div class="big-stat">
+                        <span id="total-cards">0</span>
+                        <span>in all decks</span>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Accuracy</h3>
+                    <div class="big-stat">
+                        <span id="overall-accuracy">0%</span>
+                        <span>lifetime</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden"></div>
+    
+    <!-- Deck Modal -->
+    <div id="deck-modal" class="modal glass hidden">
+        <div class="modal-content">
+            <h2 id="deck-modal-title">Create Deck</h2>
+            <input type="text" id="deck-name" placeholder="Deck Name" class="input-field">
+            <input type="text" id="deck-description" placeholder="Description (optional)" class="input-field">
+            <div class="modal-actions">
+                <button id="cancel-deck" class="btn">Cancel</button>
+                <button id="save-deck" class="btn primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Modal -->
+    <div id="card-modal" class="modal glass hidden">
+        <div class="modal-content">
+            <h2 id="card-modal-title">Add Card</h2>
+            <input type="text" id="card-front-input" placeholder="Front (Word)" class="input-field">
+            <input type="text" id="card-back-input" placeholder="Back (Translation)" class="input-field">
+            <textarea id="card-example-input" placeholder="Example Sentence" class="input-field textarea"></textarea>
+            <textarea id="card-notes-input" placeholder="Notes (optional)" class="input-field textarea"></textarea>
+            <div class="modal-actions">
+                <button id="cancel-card" class="btn">Cancel</button>
+                <button id="save-card" class="btn primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import/Export Modal -->
+    <div id="import-export-modal" class="modal glass hidden">
+        <div class="modal-content">
+            <h2>Import/Export</h2>
+            <div class="import-export-actions">
+                <button id="export-data" class="btn primary">Export JSON</button>
+                <label for="import-file" class="btn">Import JSON</label>
+                <input type="file" id="import-file" accept=".json" class="hidden">
+            </div>
+            <div class="modal-actions">
+                <button id="close-import-export" class="btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Selector Modal -->
+    <div id="theme-modal" class="modal glass hidden">
+        <div class="modal-content">
+            <h2>Choose Theme</h2>
+            <div class="theme-options">
+                <button class="theme-option" data-theme="light">☀️ Light</button>
+                <button class="theme-option" data-theme="dark">🌙 Dark</button>
+                <button class="theme-option" data-theme="pitch-dark">🌑 Pitch Dark</button>
+                <button class="theme-option" data-theme="russian">🇷🇺 Russian</button>
+                <button class="theme-option" data-theme="ukrainian">🇺🇦 Ukrainian</button>
+                <button class="theme-option" data-theme="chinese">🇨🇳 Chinese</button>
+                <button class="theme-option" data-theme="israeli">🇮🇱 Israeli</button>
+            </div>
+            <div class="modal-actions">
+                <button id="close-theme" class="btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
