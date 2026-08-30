@@ -64,6 +64,21 @@
     --card-bg: rgba(45, 74, 111, 0.9);
 }
 
+/* Russian Theme - Flag stripes & matryoshka patterns */
+[data-theme="russian"] .navbar {
+    border-bottom: 3px solid #d52b1e;
+    background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(0,57,166,0.3) 50%, rgba(213,43,30,0.3) 100%);
+}
+[data-theme="russian"] .deck-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #fff 33%, #0039a6 33%, #0039a6 66%, #d52b1e 66%);
+}
+
 [data-theme="ukrainian"] {
     --bg-primary: #0057b8;
     --bg-secondary: #1a6bc9;

@@ -286,6 +286,11 @@ function addCardToDeck(deckId) {
     showCardModal();
 }
 
+// Expose functions to global scope for onclick handlers
+window.editDeck = editDeck;
+window.deleteDeck = deleteDeck;
+window.addCardToDeck = addCardToDeck;
+
 // Card Functions
 function showCardModal(editCard = null) {
     const modal = elements.cardModal;
